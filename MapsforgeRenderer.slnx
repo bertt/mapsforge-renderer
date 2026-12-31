@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/samples/">
+    <Project Path="samples/Mapsforge.TileDump/Mapsforge.TileDump.csproj" />
+    <Project Path="samples/Mapsforge.Viewer/Mapsforge.Viewer.csproj" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Mapsforge.Core/Mapsforge.Core.csproj" />
+    <Project Path="src/Mapsforge.Skia/Mapsforge.Skia.csproj" />
+  </Folder>
+</Solution>
