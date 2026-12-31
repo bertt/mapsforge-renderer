@@ -42,7 +42,8 @@ public sealed class MainWindow : Window
 
         _mapControl.Map.Layers.Add(MapsforgeLayer.Create(_renderer));
         _mapControl.Map.BackColor = global::Mapsui.Styles.Color.White;
-        ZoomToFullExtent();
+        // the control has no size yet in the constructor, so fit the view after the window is shown
+        Opened += (_, _) => Dispatcher.UIThread.Post(ZoomToFullExtent, DispatcherPriority.Loaded);
 
         var zoomIn = new Button { Content = "Zoom In" };
         zoomIn.Click += (_, _) => _mapControl.Map.Navigator.ZoomIn(300);
@@ -100,8 +101,8 @@ public sealed class MainWindow : Window
     private void ZoomToFullExtent()
     {
         var info = _map.Info;
-        var (x0, y0) = ToSphericalMercator(info.MinLon, info.MaxLat);
-        var (x1, y1) = ToSphericalMercator(info.MaxLon, info.MinLat);
+        var (x0, y0) = ToSphericalMercator(info.MinLon, info.MinLat);
+        var (x1, y1) = ToSphericalMercator(info.MaxLon, info.MaxLat);
         _mapControl.Map.Navigator.ZoomToBox(new global::Mapsui.MRect(x0, y0, x1, y1), global::Mapsui.MBoxFit.Fit, 300);
     }
 
