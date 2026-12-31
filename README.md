@@ -57,6 +57,10 @@ renderer.Selection = features.Take(1).ToList();
 `Render` must be called from a single (render) thread; tile building runs on background tasks and raises
 `Invalidated` when new tiles are ready. Keep drawing while `NeedsAnotherFrame` is true.
 
+## License
+
+The code is released under the [MIT License](LICENSE). The sample data is covered by its own terms (see below).
+
 ## Sample data
 
 `data/84.map` and `data/vtm-elemnt-2026.xml` come from [bertt/WahooMapStyles](https://github.com/bertt/WahooMapStyles/tree/main/styles/bertt).
