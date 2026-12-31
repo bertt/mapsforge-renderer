@@ -12,6 +12,7 @@ compact, pre-styled draw lists, rasterize each tile into a GPU texture and compo
 | `src/Mapsforge.Core` | Platform-neutral: map file reader, theme parser/matcher, tile scene builder, viewport math, feature query (identify). |
 | `src/Mapsforge.Skia` | SkiaSharp rasterizer and `MapRenderer` (tile textures on the GPU, label placement, selection highlight). |
 | `samples/Mapsforge.Viewer` | Avalonia desktop viewer with a ribbon, contents pane, identify/select pane and status bar. |
+| `samples/Mapsforge.Mapsui` | Minimal [Mapsui](https://mapsui.com) 5 app: Mapsui handles navigation, a custom style renderer (`MapsforgeStyleRenderer`) draws the map with `MapRenderer`; click identifies and highlights features. |
 | `samples/Mapsforge.TileDump` | Console tool that renders a view to a PNG on the CPU (useful for tests and docs). |
 | `data/` | Sample `84.map` (Netherlands, Utrecht area), `vtm-elemnt-2026.xml` theme and its symbols. |
 
@@ -20,6 +21,7 @@ compact, pre-styled draw lists, rasterize each tile into a GPU texture and compo
 ```powershell
 dotnet build MapsforgeRenderer.slnx
 dotnet run --project samples/Mapsforge.Viewer
+dotnet run --project samples/Mapsforge.Mapsui
 # render a PNG (lat lon zoom output [width height] [styleLayerId])
 dotnet run --project samples/Mapsforge.TileDump -- data/84.map data/vtm-elemnt-2026.xml 52.09 5.12 15 out.png
 ```
