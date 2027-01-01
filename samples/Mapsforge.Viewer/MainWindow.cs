@@ -318,15 +318,23 @@ public sealed class MainWindow : Window
         if (_map == null)
             return;
         var info = _map.Info;
-        if (startView && info.StartLat is { } lat && info.StartLon is { } lon)
+        if (startView)
         {
-            _canvas.NavigateTo(_canvas.View with
+            // Start at the Domtoren in Utrecht when it lies within the map, otherwise at the map's own start position.
+            const double domLat = 52.09065, domLon = 5.12314;
+            var inMap = domLat >= info.MinLat && domLat <= info.MaxLat && domLon >= info.MinLon && domLon <= info.MaxLon;
+            if (inMap || (info.StartLat != null && info.StartLon != null))
             {
-                CenterX = WebMercator.LonToX(lon),
-                CenterY = WebMercator.LatToY(lat),
-                Zoom = Math.Clamp(info.StartZoom ?? 12, 0, 20),
-            }, animate: false);
-            return;
+                var lat = inMap ? domLat : info.StartLat!.Value;
+                var lon = inMap ? domLon : info.StartLon!.Value;
+                _canvas.NavigateTo(_canvas.View with
+                {
+                    CenterX = WebMercator.LonToX(lon),
+                    CenterY = WebMercator.LatToY(lat),
+                    Zoom = inMap ? 16 : Math.Clamp(info.StartZoom ?? 12, 0, 20),
+                }, animate: false);
+                return;
+            }
         }
         _canvas.ZoomToBounds(WebMercator.LonToX(info.MinLon), WebMercator.LatToY(info.MaxLat),
             WebMercator.LonToX(info.MaxLon), WebMercator.LatToY(info.MinLat), animate: !startView);
