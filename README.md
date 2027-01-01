@@ -38,6 +38,8 @@ Requires the .NET 10 SDK.
 * **Style layer** combo box (from the theme's `stylemenu`), **line width** buttons, **Open Map** / **Open Style**.
 * Status bar: map scale, zoom, tiles, labels, GPU/CPU and frame time; cursor coordinates (lat/lon).
 
+<img width="1602" height="1039" alt="image" src="https://github.com/user-attachments/assets/24af39fb-7d30-43e5-807f-6846c617ed1f" />
+
 ## Library usage
 
 ```csharp
